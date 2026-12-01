@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6896be73abf4f6838377dfce7211830a",
+    "content-hash": "fa3c159a53d6935badf9dab4c8055769",
     "packages": [
         {
             "name": "afarkas/lazysizes",
@@ -7305,87 +7305,6 @@
             "published-time": "2025-09-01T14:00:00+00:00"
         },
         {
-            "name": "drupal/mailsystem",
-            "version": "4.5.0",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/mailsystem.git",
-                "reference": "8.x-4.5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mailsystem-8.x-4.5.zip",
-                "reference": "8.x-4.5",
-                "shasum": "e52a814a87b343ab69f8d8ef462a9873c1d01158"
-            },
-            "require": {
-                "drupal/core": "^9 || ^10.1 || ^11"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "8.x-4.5",
-                    "datestamp": "1723379369",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "berdir",
-                    "homepage": "https://www.drupal.org/user/214652"
-                },
-                {
-                    "name": "emartoni",
-                    "homepage": "https://www.drupal.org/user/3225331"
-                },
-                {
-                    "name": "joseph.olstad",
-                    "homepage": "https://www.drupal.org/user/1321830"
-                },
-                {
-                    "name": "les lim",
-                    "homepage": "https://www.drupal.org/user/84263"
-                },
-                {
-                    "name": "manuel garcia",
-                    "homepage": "https://www.drupal.org/user/213194"
-                },
-                {
-                    "name": "miro_dietiker",
-                    "homepage": "https://www.drupal.org/user/227761"
-                },
-                {
-                    "name": "Nafes",
-                    "homepage": "https://www.drupal.org/user/2489926"
-                },
-                {
-                    "name": "pillarsdotnet",
-                    "homepage": "https://www.drupal.org/user/36148"
-                },
-                {
-                    "name": "renatog",
-                    "homepage": "https://www.drupal.org/user/3326031"
-                },
-                {
-                    "name": "tr",
-                    "homepage": "https://www.drupal.org/user/202830"
-                }
-            ],
-            "description": "Mail System",
-            "homepage": "https://www.drupal.org/project/mailsystem",
-            "support": {
-                "source": "https://git.drupalcode.org/project/mailsystem"
-            },
-            "published-time": "2024-08-11T12:29:20+00:00"
-        },
-        {
             "name": "drupal/markdown",
             "version": "3.1.0",
             "source": {
@@ -8270,60 +8189,6 @@
                 "slack": "#migrate"
             },
             "published-time": "2026-11-02T22:34:08+00:00"
-        },
-        {
-            "name": "drupal/mimemail",
-            "version": "2.0.4",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/mimemail.git",
-                "reference": "2.0.4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/mimemail-2.0.4.zip",
-                "reference": "2.0.4",
-                "shasum": "696723501b27188a8530806c3051d05c1c69e43b"
-            },
-            "require": {
-                "drupal/core": "^10.3 || ^11 || ^12",
-                "drupal/mailsystem": "^4"
-            },
-            "require-dev": {
-                "drupal/rules": "^4.0"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "2.0.4",
-                    "datestamp": "1793813938",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "mark_fullmer",
-                    "homepage": "https://www.drupal.org/user/2612816"
-                },
-                {
-                    "name": "tr",
-                    "homepage": "https://www.drupal.org/user/202830"
-                }
-            ],
-            "description": "Sends MIME-encoded emails with embedded images and attachments.",
-            "homepage": "https://www.drupal.org/project/mimemail",
-            "support": {
-                "source": "https://git.drupalcode.org/project/mimemail",
-                "issues": "https://www.drupal.org/project/issues/mimemail"
-            },
-            "published-time": "2026-11-04T15:48:17+00:00"
         },
         {
             "name": "drupal/minifyhtml",
@@ -16056,11 +15921,11 @@
         },
         {
             "name": "morgan-and-morgan/mm_drupal_core_d9_shared_infra",
-            "version": "dev-drupal11",
+            "version": "3.0.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:morgan-and-morgan/mm-drupal-core-d9-shared-infra.git",
-                "reference": "f8d806151081405810b5f9c61cc68af5f00e3673"
+                "reference": "6976a8c5274ec4355c892eef1a134f29c5147e98"
             },
             "require": {
                 "afarkas/lazysizes": "5.3.1",
@@ -16133,7 +15998,6 @@
                 "drupal/migrate_file": "3.0.0-alpha1",
                 "drupal/migrate_plus": "6.0.10",
                 "drupal/migrate_sandbox": "^1.1",
-                "drupal/mimemail": "^2.0.3",
                 "drupal/minifyhtml": "2.0.5",
                 "drupal/mobile_detect": "^4.0",
                 "drupal/multivalue_form_element": "^1.0@beta",
@@ -16340,7 +16204,7 @@
                 ]
             },
             "description": "Morgan and Morgan Drupal 9 core.",
-            "time": "2026-11-20T18:47:24+00:00"
+            "time": "2026-11-30T20:22:12+00:00"
         },
         {
             "name": "mtdowling/jmespath.php",
@@ -22416,8 +22280,7 @@
     "stability-flags": {
         "drupal/context_entity_field": 15,
         "drupal/profile_switcher": 15,
-        "drupal/tb_megamenu": 5,
-        "morgan-and-morgan/mm_drupal_core_d9_shared_infra": 20
+        "drupal/tb_megamenu": 5
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -22428,5 +22291,5 @@
     "platform-overrides": {
         "php": "8.3"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
