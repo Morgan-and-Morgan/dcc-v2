@@ -52,7 +52,7 @@
         "drupal/webform": "^6.0",
         "enshrined/svg-sanitize": "1.0.0 as 0.22.1",
         "mglaman/composer-drupal-lenient": "^1.0",
-        "morgan-and-morgan/mm_drupal_core_d9_shared_infra": "3.0.1",
+        "morgan-and-morgan/mm_drupal_core_d9_shared_infra": "3.0.0",
         "symfony/http-client": "^7.3"
     },
     "require-dev": {
