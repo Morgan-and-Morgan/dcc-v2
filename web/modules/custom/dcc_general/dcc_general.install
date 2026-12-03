@@ -181,3 +181,48 @@ function dcc_general_update_11001(): string {
   }
   return implode(' ', $messages);
 }
+
+/**
+ * Uninstall xmlsitemap; the sitemap is now served by simple_sitemap.
+ *
+ * The xmlsitemap module is removed from composer, so its code is gone by
+ * the time this runs on deploy and the module installer cannot uninstall it
+ * (config import then fails with "The module xmlsitemap does not exist").
+ * Remove its leftovers directly: core.extension entry, schema entry, config,
+ * state, entity definition, UUID key store and the xmlsitemap table. Safe to
+ * re-run.
+ */
+function dcc_general_update_11002(): string {
+  $module = 'xmlsitemap';
+  $config_factory = \Drupal::configFactory();
+  if (!$config_factory->get('core.extension')->get('module.' . $module)) {
+    return 'xmlsitemap is not installed.';
+  }
+  if (\Drupal::service('extension.list.module')->exists($module)) {
+    \Drupal::service('module_installer')->uninstall([$module]);
+    return 'xmlsitemap uninstalled.';
+  }
+  $config_factory->getEditable('core.extension')
+    ->clear('module.' . $module)
+    ->save();
+  foreach ($config_factory->listAll($module . '.') as $name) {
+    $config_factory->getEditable($name)->delete();
+  }
+  \Drupal::keyValue('system.schema')->delete($module);
+  $state = \Drupal::state();
+  $state_keys = \Drupal::database()->select('key_value', 'kv')
+    ->fields('kv', ['name'])
+    ->condition('collection', 'state')
+    ->condition('name', 'xmlsitemap%', 'LIKE')
+    ->execute()
+    ->fetchCol();
+  $state->deleteMultiple($state_keys);
+  \Drupal::keyValue('entity.definitions.installed')
+    ->delete($module . '.entity_type');
+  \Drupal::keyValue('config.entity.key_store.' . $module)->deleteAll();
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists($module)) {
+    $schema->dropTable($module);
+  }
+  return 'xmlsitemap removed from core.extension (code missing).';
+}

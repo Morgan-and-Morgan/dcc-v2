@@ -9,6 +9,9 @@
  * @see https://www.drupal.org/node/2217931
  */
 
+use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\simple_sitemap\Exception\SkipElementException;
+
 /**
  * Implements hook_theme().
  */
@@ -27,4 +30,21 @@ function dcc_general_theme() {
       ],
     ],
   ];
+}
+
+/**
+ * Implements hook_simple_sitemap_entity_process().
+ *
+ * Keeps noindex pages (for example the /ss and /ssi landing pages) out of the
+ * sitemap, as xmlsitemap's metatag_exclude_noindex setting did.
+ */
+function dcc_general_simple_sitemap_entity_process(ContentEntityInterface $entity): void {
+  $tags = \Drupal::service('metatag.manager')->tagsFromEntityWithDefaults($entity);
+  $robots = $tags['robots'] ?? '';
+  if (is_array($robots)) {
+    $robots = implode(',', array_filter($robots));
+  }
+  if (stripos((string) $robots, 'noindex') !== FALSE) {
+    throw new SkipElementException();
+  }
 }

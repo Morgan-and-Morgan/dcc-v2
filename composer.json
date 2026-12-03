@@ -50,7 +50,6 @@
         "drupal/upgrade_status": "^4.3",
         "drupal/we_megamenu": "1.17.0",
         "drupal/webform": "^6.0",
-        "drupal/xmlsitemap": "^2.0",
         "enshrined/svg-sanitize": "1.0.0 as 0.22.1",
         "mglaman/composer-drupal-lenient": "^1.0",
         "morgan-and-morgan/mm_drupal_core_d9_shared_infra": "3.0.0",
