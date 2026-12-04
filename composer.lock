@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c115259d44996b733309e19a8274fb77",
+    "content-hash": "6181e82dfe5e3a3d983659c1951b5097",
     "packages": [
         {
             "name": "afarkas/lazysizes",
@@ -15821,11 +15821,11 @@
         },
         {
             "name": "morgan-and-morgan/mm_drupal_core_d9_shared_infra",
-            "version": "3.0.1",
+            "version": "3.0.2",
             "source": {
                 "type": "git",
                 "url": "git@github.com:morgan-and-morgan/mm-drupal-core-d9-shared-infra.git",
-                "reference": "6fd06c2ea41a1a367e6c6a4eb4ebf188e5680397"
+                "reference": "e1518f86a8c9f98168b592f6806f4d6799a46b70"
             },
             "require": {
                 "afarkas/lazysizes": "5.3.1",
@@ -16104,7 +16104,7 @@
                 ]
             },
             "description": "Morgan and Morgan Drupal 9 core.",
-            "time": "2026-12-03T18:53:12+00:00"
+            "time": "2026-12-04T17:14:36+00:00"
         },
         {
             "name": "mtdowling/jmespath.php",
