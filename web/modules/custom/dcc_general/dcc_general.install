@@ -143,6 +143,13 @@ function dcc_general_update_dependencies(): array {
   $dependencies['dcc_general'][11001] = [
     'tour' => 10311,
   ];
+  // search_update_11401 installs search_help, which rebuilds the container
+  // and fails with "The module xmlsitemap does not exist" while the stale
+  // xmlsitemap core.extension entry is still there. update_11002 removes it,
+  // so it has to run first (seen on a live-copy MDE, WEM-7484).
+  $dependencies['search'][11401] = [
+    'dcc_general' => 11002,
+  ];
   return $dependencies;
 }
 
@@ -264,4 +271,45 @@ function dcc_general_update_11003(): string {
   $node->save();
 
   return t('Updated intro copy on @alias.', ['@alias' => $alias]);
+}
+
+/**
+ * Remove "form below" copy from the /ssi page body (WEM-7484).
+ *
+ * The template no longer prints this body text, but the metatag description
+ * is built from it. Regex match tolerates the line breaks in the stored body;
+ * no-op when the sentence is already gone.
+ */
+function dcc_general_update_11004(): string {
+  $alias = '/ssi';
+  $pattern = '/by completing the form below to start the(\s+)process\./';
+  $replacement = 'by calling us for a free evaluation to start the$1process.';
+
+  $path = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
+  if (!preg_match('/^\/node\/(\d+)$/', $path, $matches)) {
+    return t('No node found at @alias, nothing to update.', ['@alias' => $alias]);
+  }
+
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load($matches[1]);
+  if (!$node instanceof NodeInterface || $node->get('body')->isEmpty()) {
+    return t('Node at @alias has no body, nothing to update.', ['@alias' => $alias]);
+  }
+
+  $body = $node->get('body')->first();
+  $value = (string) $body->get('value')->getValue();
+  $summary = (string) $body->get('summary')->getValue();
+  $new_value = preg_replace($pattern, $replacement, $value);
+  $new_summary = preg_replace($pattern, $replacement, $summary);
+  if ($new_value === $value && $new_summary === $summary) {
+    return t('Copy on @alias already updated, nothing to do.', ['@alias' => $alias]);
+  }
+
+  $body->set('value', $new_value);
+  $body->set('summary', $new_summary);
+  $node->setNewRevision(TRUE);
+  $node->setRevisionLogMessage('WEM-7484: remove webform reference from body copy.');
+  $node->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+  $node->save();
+
+  return t('Updated body copy on @alias.', ['@alias' => $alias]);
 }
