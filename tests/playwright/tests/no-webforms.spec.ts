@@ -18,5 +18,13 @@ for (const { name, path } of PAGES) {
       await expect(page.locator('form[id^="webform-submission-"]')).toHaveCount(0);
       expect(await page.content()).not.toContain('webform-submission-form');
     });
+
+    test('shows the banner call-out and no copy pointing at a form', async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('.dcc-general--banner-block').first()).toBeVisible();
+      const text = (await page.locator('body').innerText()).toLowerCase();
+      expect(text).not.toContain('start your application');
+      expect(text).not.toMatch(/form (above|below)/);
+    });
   });
 }

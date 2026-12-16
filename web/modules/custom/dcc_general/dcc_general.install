@@ -121,3 +121,42 @@ function dcc_general_update_9002() {
 
   return t('Created Privacy Policy page at @alias.', ['@alias' => $alias]);
 }
+
+/**
+ * Remove "fill out the form" copy from the SSI qualify page (WEM-7484).
+ *
+ * The webform no longer renders on /ssi/qualify-for-disability, so its intro
+ * must not point visitors at a form. Only the exact sentence is replaced, so
+ * the update is a no-op if an editor already changed it.
+ */
+function dcc_general_update_9003() {
+  $alias = '/ssi/qualify-for-disability';
+  $old = 'Fill out the form below to quickly determine if you qualify to receive up to $2,788/Month.';
+  $new = 'Get a free evaluation to quickly determine if you qualify to receive up to $2,788/Month.';
+
+  $path = \Drupal::service('path_alias.manager')->getPathByAlias($alias);
+  if (!preg_match('/^\/node\/(\d+)$/', $path, $matches)) {
+    return t('No node found at @alias, nothing to update.', ['@alias' => $alias]);
+  }
+
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load($matches[1]);
+  if (!$node instanceof NodeInterface || $node->get('body')->isEmpty()) {
+    return t('Node at @alias has no body, nothing to update.', ['@alias' => $alias]);
+  }
+
+  $body = $node->get('body')->first();
+  $value = (string) $body->get('value')->getValue();
+  $summary = (string) $body->get('summary')->getValue();
+  if (strpos($value, $old) === FALSE && strpos($summary, $old) === FALSE) {
+    return t('Copy on @alias already updated, nothing to do.', ['@alias' => $alias]);
+  }
+
+  $body->set('value', str_replace($old, $new, $value));
+  $body->set('summary', str_replace($old, $new, $summary));
+  $node->setNewRevision(TRUE);
+  $node->setRevisionLogMessage('WEM-7484: remove webform reference from intro copy.');
+  $node->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+  $node->save();
+
+  return t('Updated intro copy on @alias.', ['@alias' => $alias]);
+}
